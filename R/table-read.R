@@ -316,8 +316,11 @@ io_table_read_sector_types <- function(
           )
           sector_names_done[[sector_type]] <- sector_names_todo |>
             vctrs::vec_slice(loc_sector)
-          sector_names_todo <- sector_names_todo |>
-            vctrs::vec_slice(-loc_sector)
+          sector_names_todo <- if (vctrs::vec_size(loc_sector) == 0) {
+            sector_names_todo
+          } else {
+            sector_names_todo |> vctrs::vec_slice(-loc_sector)
+          }
         } else {
           # Extract those that match `sector_total_pattern`
           loc_sector_total <- stringr::str_which(
