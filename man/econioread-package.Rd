@@ -9,11 +9,11 @@
 Provides a step-by-step interface for reading input-output tables from 'csv', 'xls', and 'xlsx' files into 'econio' input-output table objects. Handles the extraction of headers, regions, sector names, and sector types from raw spreadsheet cells, supporting both regional and multiregional input-output tables.
 }
 \author{
-\strong{Maintainer}: Mizuki Uchida \email{uchidamizuki@vivaldi.net}
+\strong{Maintainer}: Mizuki Uchida \email{dev@uchidamizuki.com}
 
 Authors:
 \itemize{
-  \item Mizuki Uchida \email{uchidamizuki@vivaldi.net}
+  \item Mizuki Uchida \email{dev@uchidamizuki.com}
 }
 
 }
