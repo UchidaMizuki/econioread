@@ -112,7 +112,10 @@ io_table_read_cells <- function(
 #'
 #' @param cells A data frame containing the cell contents of an input-output
 #' table.
-#' @param input_names,output_names A character vector of input and output names.
+#' @param input_names,output_names A character vector of input and output
+#' names, outermost first. Each element can be named with a direction passed
+#' to [unpivotr::behead()] (e.g. `"left-up"` for a header merged down a
+#' block); unnamed elements default to `"left"` (input) or `"up"` (output).
 #'
 #' @return A data frame containing the headers of an input-output table.
 #'
@@ -123,27 +126,36 @@ io_table_read_headers <- function(
   output_names
 ) {
   f <- function(cells, input_names, output_names) {
+    input_directions <- header_directions(input_names, "left")
     for (i in seq_along(input_names)) {
-      input_name_direction <- names(input_names)[[i]] %||% "left"
-      input_name <- input_names[[i]]
       cells <- cells |>
-        unpivotr::behead(input_name_direction, !!input_name)
+        unpivotr::behead(input_directions[[i]], !!input_names[[i]])
     }
+    output_directions <- header_directions(output_names, "up")
     for (i in seq_along(output_names)) {
-      output_name_direction <- names(output_names)[[i]] %||% "up"
-      output_name <- output_names[[i]]
       cells <- cells |>
-        unpivotr::behead(output_name_direction, !!output_name)
+        unpivotr::behead(output_directions[[i]], !!output_names[[i]])
     }
     cells |>
       unpivotr::pack() |>
-      dplyr::select(dplyr::all_of(c(input_names, output_names)), "value")
+      dplyr::select(
+        dplyr::all_of(unname(c(input_names, output_names))),
+        "value"
+      )
   }
   adverbial::as_step(f, "io_table_read_headers")(
     cells,
     input_names = input_names,
     output_names = output_names
   )
+}
+
+# Names of `input_names`/`output_names` are optional per element; an unnamed
+# element (`""`) falls back to `default`.
+header_directions <- function(names, default) {
+  directions <- rlang::names2(names)
+  directions[directions == ""] <- default
+  directions
 }
 
 #' Create columns of sector names in an input-output table
