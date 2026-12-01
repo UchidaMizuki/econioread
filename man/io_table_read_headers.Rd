@@ -12,8 +12,8 @@ table.}
 
 \item{input_names, output_names}{A character vector of input and output
 names, outermost first. Each element can be named with a direction passed
-to \code{\link[unpivotr:behead]{unpivotr::behead()}} (e.g. \code{"left-up"} for a header merged down a
-block); unnamed elements default to \code{"left"} (input) or \code{"up"} (output).}
+to [unpivotr::behead()] (e.g. `"left-up"` for a header merged down a
+block); unnamed elements default to `"left"` (input) or `"up"` (output).}
 }
 \value{
 A data frame containing the headers of an input-output table.
