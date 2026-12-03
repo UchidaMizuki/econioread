@@ -309,7 +309,7 @@ io_table_read_sector_types <- function(
     sector_names <- vctrs::vec_init(list(), 2) |>
       rlang::set_names(c("input", "output"))
     for (axis in c("input", "output")) {
-      sector_names_todo <- cells[[paste(axis, "sector_name", sep = "_")]] |>
+      sector_names_todo <- cells[[stringr::str_c(axis, "_sector_name")]] |>
         vctrs::vec_unique()
       sector_names_done <- vctrs::vec_init_along(
         list(),
