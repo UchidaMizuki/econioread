@@ -326,6 +326,9 @@ io_table_read_sector_types <- function(
             sector_names_todo,
             sector_pattern %||% "a^"
           )
+          if (!is.null(sector_pattern) && vctrs::vec_is_empty(loc_sector)) {
+            abort_no_match(sector_pattern, sector_type)
+          }
           sector_names_done[[sector_type]] <- sector_names_todo |>
             vctrs::vec_slice(loc_sector)
           sector_names_todo <- if (vctrs::vec_size(loc_sector) == 0) {
@@ -363,6 +366,9 @@ io_table_read_sector_types <- function(
               sector_names_done[[sector_type]],
               sector_pattern
             )
+            if (vctrs::vec_is_empty(loc_sector)) {
+              abort_no_match(sector_pattern, sector_type)
+            }
             sector_names_done[[sector_type]] <- sector_names_done[[
               sector_type
             ]] |>
@@ -420,6 +426,14 @@ io_table_read_sector_types <- function(
     export_pattern = export_pattern,
     export_total_pattern = export_total_pattern,
     total_pattern = total_pattern
+  )
+}
+
+abort_no_match <- function(sector_pattern, sector_type) {
+  cli::cli_abort(
+    "{.str {sector_pattern}} does not match any sector name for {.var {sector_type}}.",
+    class = "econioread_error_no_match",
+    call = NULL
   )
 }
 
